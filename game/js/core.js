@@ -14,7 +14,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const isTouch = matchMedia('(pointer: coarse)').matches;
 
 /* ---- settings ---- */
-const Settings = Object.assign({ view: isTouch ? 1 : 2, shadows: !isTouch, traffic: 1, volume: .7, radio: .5, sens: 1, invert: false }, (() => { try { return JSON.parse(localStorage.getItem('dh.settings')) || {}; } catch { return {}; } })());
+const Settings = Object.assign({ view: isTouch ? 1 : 2, quality: isTouch ? 1 : 2, shadows: !isTouch, traffic: 1, volume: .7, radio: .5, sens: 1, invert: false }, (() => { try { return JSON.parse(localStorage.getItem('dh.settings')) || {}; } catch { return {}; } })());
 const saveSettings = () => { try { localStorage.setItem('dh.settings', JSON.stringify(Settings)); } catch { } };
 
 /* ---- map file loading: each file calls DHMAP(name, base64 gzip) ---- */
@@ -47,11 +47,12 @@ class Batch {                       // growing vertex buffer with optional mater
   geo() {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(this.p), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(this.n), 4, true));
-    g.setAttribute('color', new THREE.BufferAttribute(Uint8Array.from(this.c, (v, i) => i % 4 === 3 ? v : LIN[v | 0]), 4, true)); if (this.t) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(this.t), 2));
+    g.setAttribute('color', new THREE.BufferAttribute(lin(this.c), 4, true)); if (this.t) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(this.t), 2));
     g.setIndex(new THREE.BufferAttribute(this.p.length / 3 > 65535 ? new Uint32Array(this.i) : new Uint16Array(this.i), 1));
     for (const q of this.groups) g.addGroup(...q); g.computeBoundingSphere(); return g;
   }
 }
+const lin = c => { const o = new Uint8Array(c.length); for (let i = 0; i < c.length; i++) o[i] = (i & 3) === 3 ? c[i] : LIN[Math.min(255, c[i] | 0)]; return o; };
 const LIN = Uint8Array.from({ length: 256 }, (_, i) => Math.round(255 * ((i /= 255) <= .04045 ? i / 12.92 : ((i + .055) / 1.055) ** 2.4)));   // vertex colours are linear in three.js
 const rgb = h => [h >> 16 & 255, h >> 8 & 255, h & 255];
 

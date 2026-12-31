@@ -23,6 +23,12 @@ Touch screens get a stick and buttons.
 - 10 vehicle types, traffic that keeps left and follows the real road graph, pedestrians, 5 levels of police heat
 - Day and night, rain, minimap, turn-by-turn route line, searchable full-city map, autosave
 
+## Graphics
+
+`js/looks.js` holds the look: procedural physically based materials (facades, shopfronts, asphalt, plaster grime), light from the sky, leaf-card trees, ambient occlusion, bloom and film grading. Within about 250 m of the player it also builds real balconies, sunshades, air-conditioners, awnings, water tanks, kerbs, poles and wires. Facades are plausible designs, not photographs or surveys of the real buildings.
+
+Settings > Graphics quality: 0 is plain, 1 adds bloom and near detail, 2 adds ambient occlusion, sharper shadows and a wider detail radius. The game lowers resolution, then quality, if the frame rate stays low.
+
 ## The map
 
 `map/` is compiled from the Overture Maps 2026-12-16.0 release (OpenStreetMap, Microsoft and Google Open Buildings data among its sources) for longitude 78.18-78.72, latitude 17.17-17.66, which contains the whole Outer Ring Road.
@@ -56,7 +62,7 @@ python tools/build_map.py raw map    # about 1 minute, 4 cores
 
 ## Code
 
-`core` helpers, `world` streaming and spatial queries, `landmarks`, `actors` vehicles and people, `city` traffic, crowds and police, `game` player, camera and loop, `sound`, `missions`, `ui`.
+`core` helpers, `looks` materials and rendering, `world` streaming and spatial queries, `landmarks`, `actors` vehicles and people, `city` traffic, crowds and police, `game` player, camera and loop, `sound`, `missions`, `ui`.
 
 ## Licences
 

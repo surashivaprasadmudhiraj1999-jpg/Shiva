@@ -2,7 +2,7 @@
 const Landmarks = {
   list: [], mats: [],
   build(W) {
-    const mat = this.mat = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0xffa040, emissiveIntensity: 0, side: THREE.DoubleSide });
+    const mat = this.mat = weather(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .86, metalness: 0, emissive: 0xffa040, emissiveIntensity: 0, side: THREE.DoubleSide }), 'stone');
     for (const l of W.ov.landmarks) { this.list.push(l); const f = this[l.id]; if (!f) continue; const m = new Model(), S = []; f.call(this, m, S, l, W); if (!m.parts.length) continue;
       const e = new THREE.Mesh(m.build(), mat); e.position.set(l.x, 0, l.z); e.castShadow = e.receiveShadow = true; W.scene.add(e);
       for (const [x, z, hx, hz, h, b = 0, a = 0] of S) W.addSolid(null, { x: l.x + x, z: l.z + z, hx, hz, c: Math.cos(a), s: Math.sin(a), h, b }); }
