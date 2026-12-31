@@ -1,0 +1,7 @@
+/* Bakes the sculpted people (js/humans.js) into map/people.js and map/hero_*.js. Run: node tools/bake_people.js [part/parts] */
+const { chromium } = require('playwright'), fs = require('fs'), zlib = require('zlib'), path = require('path'), G = path.join(__dirname, '..');
+const save = (n, b) => fs.writeFileSync(`${G}/map/${n}.js`, `DHMAP(${JSON.stringify(n)},"${zlib.gzipSync(Buffer.from(b, 'base64'), { level: 9 }).toString('base64')}")`);
+const page = async b => { const p = await b.newPage(); await p.goto('about:blank'); for (const f of ['vendor/three.iife.js', 'js/core.js', 'js/humans.js']) await p.addScriptTag({ content: f.startsWith('js/core') ? fs.readFileSync(`${G}/${f}`, 'utf8') : fs.readFileSync(`${G}/${f}`, 'utf8') }); return p; };
+const bake = (p, keys) => p.evaluate(k => { const u = Body.pack(k); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); }, keys);
+(async () => { const b = await chromium.launch(); const p0 = await page(b), A = await p0.evaluate(() => [Object.keys(Body.A), [...new Set(HEROES.map(h => h[1].a))]]);
+  await Promise.all([(async () => save('people', await bake(p0, A[0].flatMap(a => [[a, 1], [a, 2]]))))(), ...[0, 1].map(async i => { const p = await page(b); for (const a of A[1].filter((_, k) => k % 2 === i)) save('hero_' + a, await bake(p, [[a, 0]])); })]); await b.close(); console.log('baked', A[0].length, 'people,', A[1].length, 'heroes'); })();

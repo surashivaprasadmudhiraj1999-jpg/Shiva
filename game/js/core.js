@@ -14,7 +14,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const isTouch = matchMedia('(pointer: coarse)').matches;
 
 /* ---- settings ---- */
-const Settings = Object.assign({ view: isTouch ? 1 : 2, quality: isTouch ? 1 : 2, shadows: !isTouch, traffic: 1, volume: .7, radio: .5, sens: 1, invert: false }, (() => { try { return JSON.parse(localStorage.getItem('dh.settings')) || {}; } catch { return {}; } })());
+const Settings = Object.assign({ view: isTouch ? 1 : 2, quality: isTouch ? 1 : 2, shadows: !isTouch, traffic: isTouch ? 1 : 1.3, crowd: isTouch ? 1 : 1.7, volume: .7, radio: .5, sens: 1, invert: false }, (() => { try { return JSON.parse(localStorage.getItem('dh.settings')) || {}; } catch { return {}; } })());
 const saveSettings = () => { try { localStorage.setItem('dh.settings', JSON.stringify(Settings)); } catch { } };
 
 /* ---- map file loading: each file calls DHMAP(name, base64 gzip) ---- */
