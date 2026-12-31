@@ -15,7 +15,9 @@ Open `index.html` in a recent browser, or serve the folder (`python3 -m http.ser
 | M | city map | T | take passengers (auto, hatch, sedan) |
 | H, V | horn, camera | P / Esc, Enter | pause, skip a line |
 
-Touch screens get a stick and buttons.
+Touch screens get a stick and buttons on foot.
+
+**Driving buttons.** In any vehicle the screen shows Left, Right, Gas, Brake, Drift, Horn, Fire, View and Get off, on phones and computers. The keys still work. On a computer, drag to look around and hold the right button to aim. The pause menu can hide the buttons. The camera chases the vehicle: it swings in turns, tilts with the lean, and widens with speed. View cycles near, normal, far and front views.
 
 **Your start.** Play opens a start screen: any of the landmarks, 59 metro stations or city areas, 8 characters, 13 ways to travel, time of day, weather, how busy the streets are, and story or free roam. The same screen opens from the pause menu during play.
 
